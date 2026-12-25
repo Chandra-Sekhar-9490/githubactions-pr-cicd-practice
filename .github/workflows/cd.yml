@@ -1,0 +1,25 @@
+name: Development Deployment
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  deploy:
+    name: Deploy Development
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Simulate Deployment
+        env:
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          echo "Deploying to Development"
+          echo "Branch: $BRANCH"
+          echo "Commit: $COMMIT"
+          echo "Deployment Successful"
